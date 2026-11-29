@@ -1,0 +1,20 @@
+# Named Cloudflare tunnel (permanent link on your own domain).
+# Setup once (in a terminal on the host computer):
+#   cloudflared tunnel login
+#   cloudflared tunnel create icise-calendar
+#   cloudflared tunnel route dns icise-calendar icise-byblackphoenix.YOURDOMAIN.com
+# Copy this file to %USERPROFILE%\.cloudflared\config.yml, fill in the two placeholders, then run:
+#   cloudflared tunnel run icise-calendar
+# (or install it as a Windows service:  cloudflared service install)
+#
+# Link: https://icise-byblackphoenix.YOURDOMAIN.com/ByBlackPhoenix/
+#
+# IMPORTANT: only port 8080 (public, read-only). NEVER add 8081 (admin) here.
+
+tunnel: <TUNNEL-ID-FROM-create-COMMAND>
+credentials-file: C:\Users\User\.cloudflared\<TUNNEL-ID>.json
+
+ingress:
+  - hostname: icise-byblackphoenix.YOURDOMAIN.com
+    service: http://localhost:8080
+  - service: http_status:404

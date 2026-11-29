@@ -1,0 +1,5 @@
+node_modules/
+dist/
+server/admin.json
+server/data/
+*.log
