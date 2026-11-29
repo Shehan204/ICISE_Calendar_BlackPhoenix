@@ -3,3 +3,4 @@ dist/
 server/admin.json
 server/data/
 *.log
+vercel-out/

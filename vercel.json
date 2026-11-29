@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "buildCommand": "npm run build && rm -rf vercel-out && mkdir -p vercel-out && cp -r dist vercel-out/ByBlackPhoenix",
+  "outputDirectory": "vercel-out",
   "redirects": [
     {
       "source": "/",
@@ -13,12 +13,11 @@
       "source": "/ByBlackPhoenix",
       "destination": "/ByBlackPhoenix/",
       "permanent": false
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/ByBlackPhoenix/:path*",
-      "destination": "/:path*"
+      "source": "/favicon.ico",
+      "destination": "/ByBlackPhoenix/favicon.svg",
+      "permanent": false
     }
   ],
   "headers": [
